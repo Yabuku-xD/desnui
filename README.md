@@ -13,16 +13,17 @@
 
 ---
 
-desnUI aggregates **365+ UI components** from three major sources into a single MCP interface. Search once, find everywhere — with automatic deduplication across sources (same-name components get versioned as `-v2`, `-v3` instead of overwriting each other).
+desnUI aggregates **700+ UI components** from three major sources into a single MCP interface. The catalog is **fetched live** from the upstream registries (`ui.shadcn.com/r`, `coss.com/ui/r`, devl.dev's JS bundle) with automatic deduplication — same-name components across sources get versioned as `-v2`, `-v3` instead of overwriting each other.
 
 ## ✨ Features
 
+- **Live catalog** — fetched at runtime from upstream APIs, cached for 24h at `~/.cache/desnui/catalog.json`
+- **Offline-safe startup** — server starts from cache or bundled snapshot; refreshes in the background
 - **Cross-source search** — fuzzy search across shadcn/ui, coss/ui, and devl.dev in a single call
-- **Smart deduplication** — 51 cross-source duplicates automatically versioned (`button` = shadcn, `button-v2` = coss)
-- **Source-aware routing** — knows which source fits your project (Radix vs Base UI, Tailwind v3 vs v4)
-- **365 components** — 153 shadcn primitives/blocks, 54 coss primitives, 158 devl compositions
+- **Smart deduplication** — name collisions auto-versioned (`button` = shadcn, `button-v2` = coss)
+- **Auto-derived categories** — taxonomy computed from component names + upstream metadata, not hardcoded
+- **Manual refresh tool** — `desnui_refresh` to force a fresh fetch from all sources
 - **Zero-config install** — runs via `uvx` with no pip/pipx setup needed
-- **Structured catalog** — 25 categories: overlays, inputs, auth, dashboards, charts, settings, and more
 
 ## 🚀 Quick Start
 
